@@ -1,0 +1,32 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+tag = ARGV.fetch(0)
+checksums_path = ARGV.fetch(1)
+
+abort "invalid release tag: #{tag}" unless tag.match?(/\Av\d+\.\d+\.\d+(-[0-9A-Za-z][0-9A-Za-z.-]*)?\z/)
+
+checksums = File.readlines(checksums_path, chomp: true).to_h do |line|
+  sha256, filename = line.split(/\s+/, 2)
+  [File.basename(filename), sha256]
+end
+
+platforms = %w[darwin_arm64 darwin_amd64 linux_arm64 linux_amd64]
+formula_path = File.expand_path("../Formula/claude-sessions.rb", __dir__)
+formula = File.read(formula_path)
+
+platforms.each do |platform|
+  asset = "claude-sessions_#{tag}_#{platform}.tar.gz"
+  sha256 = checksums.fetch(asset)
+  url = "https://github.com/jinguo998/claude-sessions/releases/download/#{tag}/#{asset}"
+
+  formula.sub!(
+    %r{https://github\.com/jinguo998/claude-sessions/releases/download/v[^/]+/claude-sessions_v[^/]+_#{platform}\.tar\.gz},
+    url,
+  )
+
+  block = /(url "#{Regexp.escape(url)}"\n\s+sha256 ")[0-9a-f]{64}(")/
+  abort "missing checksum block for #{platform}" unless formula.sub!(block, "\\1#{sha256}\\2")
+end
+
+File.write(formula_path, formula)

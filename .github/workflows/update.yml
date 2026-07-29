@@ -1,0 +1,66 @@
+name: Update formulae
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-formulae
+  cancel-in-progress: false
+
+jobs:
+  update-claude-sessions:
+    name: Update claude-sessions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out tap
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Find latest release
+        id: latest
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          latest_url="$(
+            curl --fail --silent --show-error --location \
+              --output /dev/null \
+              --write-out '%{url_effective}' \
+              https://github.com/jinguo998/claude-sessions/releases/latest
+          )"
+          tag="${latest_url##*/}"
+
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z][0-9A-Za-z.-]*)?$ ]]; then
+            echo "Unexpected release tag: $tag" >&2
+            exit 1
+          fi
+
+          curl --fail --silent --show-error --location \
+            --output "$RUNNER_TEMP/checksums.txt" \
+            "https://github.com/jinguo998/claude-sessions/releases/download/$tag/checksums.txt"
+
+          scripts/update-claude-sessions-formula "$tag" "$RUNNER_TEMP/checksums.txt"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Commit update
+        env:
+          RELEASE_TAG: ${{ steps.latest.outputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if git diff --quiet -- Formula/claude-sessions.rb; then
+            echo "Formula is already up to date."
+            exit 0
+          fi
+
+          git config user.name "jinguo998"
+          git config user.email "2335504630@qq.com"
+          git add Formula/claude-sessions.rb
+          git commit -m "Update claude-sessions to $RELEASE_TAG"
+          git push
