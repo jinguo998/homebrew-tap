@@ -4,25 +4,25 @@ class ClaudeSessions < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/jinguo998/claude-sessions/releases/download/v0.2.0/claude-sessions_v0.2.0_darwin_arm64.tar.gz"
-      sha256 "32b7e81cf66c8476863f8d4a2be75e04cc678fca7d4b02dd5e168aa9fac1d335"
+      url "https://github.com/jinguo998/claude-sessions/releases/download/v0.3.0/claude-sessions_v0.3.0_darwin_arm64.tar.gz"
+      sha256 "bba474c62b4a21a6ed8684219ade4ed094d62d5816b8137db097cce21e33a751"
     end
 
     on_intel do
-      url "https://github.com/jinguo998/claude-sessions/releases/download/v0.2.0/claude-sessions_v0.2.0_darwin_amd64.tar.gz"
-      sha256 "eae83ef94babbfea02540d45f8fc87934343a39003b6e3af01db1767e881a747"
+      url "https://github.com/jinguo998/claude-sessions/releases/download/v0.3.0/claude-sessions_v0.3.0_darwin_amd64.tar.gz"
+      sha256 "762f20965bcafcf1f01948e8b08119114b2535f26d32021a768cecf49ae87509"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/jinguo998/claude-sessions/releases/download/v0.2.0/claude-sessions_v0.2.0_linux_arm64.tar.gz"
-      sha256 "7afe92a67df3172b5c5a09d000f93cd6071c9886d6a7f0066f6dd91d28f67a46"
+      url "https://github.com/jinguo998/claude-sessions/releases/download/v0.3.0/claude-sessions_v0.3.0_linux_arm64.tar.gz"
+      sha256 "f95363bedbab68676b3cb64729271b6f6dfb1318b3c0d0c26ad0e8778ee51fd7"
     end
 
     on_intel do
-      url "https://github.com/jinguo998/claude-sessions/releases/download/v0.2.0/claude-sessions_v0.2.0_linux_amd64.tar.gz"
-      sha256 "b0148c8e4a353c32464f847a6351ed295338a6210584b9cec5da3ccc7911973e"
+      url "https://github.com/jinguo998/claude-sessions/releases/download/v0.3.0/claude-sessions_v0.3.0_linux_amd64.tar.gz"
+      sha256 "bd893890e1bd21b2b1addb81007b390b1ff2dcc4f2c7d9d6c811e78c676ecd43"
     end
   end
 
