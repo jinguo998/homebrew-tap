@@ -13,8 +13,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update-claude-sessions:
-    name: Update claude-sessions
+  update-agent-sessions:
+    name: Update agent-sessions
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -31,7 +31,7 @@ jobs:
             curl --fail --silent --show-error --location \
               --output /dev/null \
               --write-out '%{url_effective}' \
-              https://github.com/jinguo998/claude-sessions/releases/latest
+              https://github.com/jinguo998/agent-sessions/releases/latest
           )"
           tag="${latest_url##*/}"
 
@@ -42,9 +42,9 @@ jobs:
 
           curl --fail --silent --show-error --location \
             --output "$RUNNER_TEMP/checksums.txt" \
-            "https://github.com/jinguo998/claude-sessions/releases/download/$tag/checksums.txt"
+            "https://github.com/jinguo998/agent-sessions/releases/download/$tag/checksums.txt"
 
-          scripts/update-claude-sessions-formula "$tag" "$RUNNER_TEMP/checksums.txt"
+          scripts/update-agent-sessions-formula "$tag" "$RUNNER_TEMP/checksums.txt"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Commit update
@@ -54,13 +54,13 @@ jobs:
         run: |
           set -euo pipefail
 
-          if git diff --quiet -- Formula/claude-sessions.rb; then
+          if git diff --quiet -- Formula/agent-sessions.rb; then
             echo "Formula is already up to date."
             exit 0
           fi
 
           git config user.name "jinguo998"
           git config user.email "2335504630@qq.com"
-          git add Formula/claude-sessions.rb
-          git commit -m "Update claude-sessions to $RELEASE_TAG"
+          git add Formula/agent-sessions.rb
+          git commit -m "Update agent-sessions to $RELEASE_TAG"
           git push

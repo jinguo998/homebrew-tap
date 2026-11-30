@@ -12,16 +12,16 @@ checksums = File.readlines(checksums_path, chomp: true).to_h do |line|
 end
 
 platforms = %w[darwin_arm64 darwin_amd64 linux_arm64 linux_amd64]
-formula_path = File.expand_path("../Formula/claude-sessions.rb", __dir__)
+formula_path = File.expand_path("../Formula/agent-sessions.rb", __dir__)
 formula = File.read(formula_path)
 
 platforms.each do |platform|
-  asset = "claude-sessions_#{tag}_#{platform}.tar.gz"
+  asset = "agent-sessions_#{tag}_#{platform}.tar.gz"
   sha256 = checksums.fetch(asset)
-  url = "https://github.com/jinguo998/claude-sessions/releases/download/#{tag}/#{asset}"
+  url = "https://github.com/jinguo998/agent-sessions/releases/download/#{tag}/#{asset}"
 
   formula.sub!(
-    %r{https://github\.com/jinguo998/claude-sessions/releases/download/v[^/]+/claude-sessions_v[^/]+_#{platform}\.tar\.gz},
+    %r{https://github\.com/jinguo998/agent-sessions/releases/download/v[^/]+/agent-sessions_v[^/]+_#{platform}\.tar\.gz},
     url,
   )
 
